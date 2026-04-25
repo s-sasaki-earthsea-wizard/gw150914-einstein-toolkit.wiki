@@ -96,32 +96,18 @@ MPI 環境では **serial HDF5** (各 rank が独立ファイル) と
 
 ### HDF5 file locking
 
-**症状**: 複数 MPI rank が同一 checkpoint ファイルに `H5Fcreate` を試みて
-**POSIX advisory lock 衝突**:
+複数 MPI rank が同一 checkpoint ファイルに `H5Fcreate` を試みて
+**POSIX advisory lock 衝突** (`H5FD_sec2_lock: errno=11`) が発生する。
+通常 I/O は成功するが checkpoint 経路だけが落ちるため、`HDF5_USE_FILE_LOCKING=FALSE`
+だけでは回避できない。
 
-```
-H5FD_sec2_lock: errno=11 'Resource temporarily unavailable'
-```
+→ **詳細・入門解説・対応策候補は独立ページ
+[HDF5 1.10.4 checkpoint POSIX lock 問題](HDF5-Checkpoint-POSIX-Lock-Issue) を参照**
 
-**条件**:
-- 出力先が local SSD (ext3) でも発生 → **NFS は無関係**
-- `HDF5_USE_FILE_LOCKING=FALSE` 環境変数は **通常 I/O には効くが checkpoint 経路では不十分**
-- 通常の evolution 出力 (`admbase-curv.h5` 等) は成功、checkpoint 創設のみ失敗
-
-**Phase 3a での回避**: checkpoint 完全無効化（5 パラメータ）
-
-```
-IO::checkpoint_ID            = no
-IOHDF5::checkpoint           = no
-IO::checkpoint_every_walltime_hours = -1
-IO::checkpoint_on_terminate  = no
-IO::recover                  = no
-```
-
-**Phase 3c 本番での対応候補**:
-- **CarpetIOHDF5 per-proc モード**: rank ごとに別ファイルに書く（ロック衝突回避、再構成時に統合）
-- **parallel HDF5 (MPI-IO)**: 単一ファイルを MPI-IO で書く（HDF5 を `--enable-parallel` でリビルド要）
-- **HDF5 1.10.5+ への upgrade**: `H5Fset_libver_bounds` 改善あり
+要点だけ:
+- Phase 3a/3b では checkpoint 完全無効化で回避
+- Phase 3c-1 で `np=1` 構成での再発有無を実測
+- ダメなら per-proc / parallel HDF5 / HDF5 アップグレードのいずれかへ
 
 ---
 
@@ -242,7 +228,8 @@ ET 追加ライブラリの依存。
 ロック中の意。
 
 **本プロジェクトでの登場場面**: HDF5 1.10.4 が内部で advisory lock を使用し、
-複数 MPI rank の同時 `H5Fcreate` で衝突 → [HDF5 file locking](#hdf5-file-locking)
+複数 MPI rank の同時 `H5Fcreate` で衝突 → 入門解説含む詳細は
+[HDF5 1.10.4 checkpoint POSIX lock 問題](HDF5-Checkpoint-POSIX-Lock-Issue) を参照
 
 ---
 

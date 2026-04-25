@@ -42,7 +42,7 @@ GW150914 物理パラメータなど、本リポジトリに固有の事情。
 | --- | --- |
 | `OMP_NUM_THREADS` を必ず明示せよ | [計算機アーキテクチャ](Glossary-Computer-Architecture#openmp--omp_num_threads) |
 | MPICH と Open MPI を混在させない | [計算機アーキテクチャ](Glossary-Computer-Architecture#mpi-mpich-vs-open-mpi) |
-| HDF5 1.10.4 の checkpoint POSIX lock 衝突 | [計算機アーキテクチャ](Glossary-Computer-Architecture#hdf5-file-locking) |
+| HDF5 1.10.4 の checkpoint POSIX lock 衝突 | [独立ページ: HDF5 checkpoint POSIX lock 問題](HDF5-Checkpoint-POSIX-Lock-Issue) |
 | rpar の `@N@` プレースホルダと N=28 前提の grid | [Einstein Toolkit](Glossary-Einstein-Toolkit#rpar-vs-par) / [プロジェクト固有](Glossary-Project-Specific#n28-grid-constraint) |
 | Cactus の Formaline thorn が空 git identity で死ぬ | [Einstein Toolkit](Glossary-Einstein-Toolkit#formaline) |
 
