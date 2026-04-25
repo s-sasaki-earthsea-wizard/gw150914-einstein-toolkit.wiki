@@ -45,6 +45,7 @@ GW150914 物理パラメータなど、本リポジトリに固有の事情。
 | HDF5 1.10.4 の checkpoint POSIX lock 衝突 | [独立ページ: HDF5 checkpoint POSIX lock 問題](HDF5-Checkpoint-POSIX-Lock-Issue) |
 | rpar の `@N@` プレースホルダと N=28 前提の grid | [Einstein Toolkit](Glossary-Einstein-Toolkit#rpar-vs-par) / [プロジェクト固有](Glossary-Project-Specific#n28-grid-constraint) |
 | Cactus の Formaline thorn が空 git identity で死ぬ | [Einstein Toolkit](Glossary-Einstein-Toolkit#formaline) |
+| 解像度差 (N=16 vs N=28) の比較戦略 | [独立ページ: N=16 vs N=28 比較手法](Resolution-Comparison-N16-vs-N28) |
 
 ---
 
