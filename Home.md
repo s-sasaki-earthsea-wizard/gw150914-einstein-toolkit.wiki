@@ -1,1 +1,55 @@
-Welcome to the gw150914-einstein-toolkit wiki!
+# GW150914 Einstein Toolkit Wiki
+
+本Wikiは、本プロジェクト [gw150914-einstein-toolkit](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit)
+を進める上で登場する **数値相対論** および **計算機アーキテクチャ** に関する重要概念を、
+非専門家でも辿れるように整理した用語集である。
+
+各用語は以下の3段構成で記述する:
+
+1. **定義** — 一般的な意味（教科書レベルの最小限）
+2. **本プロジェクトでの登場場面** — どの Phase / どのファイルで関わるか
+3. **参照** — セッションノート / Issue / コードへのリンク
+
+---
+
+## 用語集カテゴリ
+
+### [📐 数値相対論 (Numerical Relativity)](Glossary-Numerical-Relativity)
+
+ADM 形式、BSSN、TwoPunctures、AMR、Apparent Horizon、Multipole 抽出など、
+重力波シミュレーションの物理・数学的基礎を扱う用語。
+
+### [🧱 Einstein Toolkit インフラ](Glossary-Einstein-Toolkit)
+
+Cactus / Thorn / SimFactory / Carpet / parameter file (rpar/par) /
+checkpoint / Kuibit など、ET 固有のソフトウェア用語。
+
+### [⚙️ 計算機アーキテクチャ・並列計算](Glossary-Computer-Architecture)
+
+MPI（MPICH vs Open MPI）、OpenMP、HDF5 ファイルロック、Docker、
+NUMA、メモリ階層、ABI 互換性など、計算環境側の用語。
+
+### [📌 本プロジェクト固有](Glossary-Project-Specific)
+
+N=28 grid 制約、Phase 3a/3b/3c 分割、qc0-mclachlan smoke、
+GW150914 物理パラメータなど、本リポジトリに固有の事情。
+
+---
+
+## クイックリファレンス
+
+| 知っておくと最初の罠を避けられる項目 | カテゴリ |
+| --- | --- |
+| `OMP_NUM_THREADS` を必ず明示せよ | [計算機アーキテクチャ](Glossary-Computer-Architecture#openmp--omp_num_threads) |
+| MPICH と Open MPI を混在させない | [計算機アーキテクチャ](Glossary-Computer-Architecture#mpi-mpich-vs-open-mpi) |
+| HDF5 1.10.4 の checkpoint POSIX lock 衝突 | [計算機アーキテクチャ](Glossary-Computer-Architecture#hdf5-file-locking) |
+| rpar の `@N@` プレースホルダと N=28 前提の grid | [Einstein Toolkit](Glossary-Einstein-Toolkit#rpar-vs-par) / [プロジェクト固有](Glossary-Project-Specific#n28-grid-constraint) |
+| Cactus の Formaline thorn が空 git identity で死ぬ | [Einstein Toolkit](Glossary-Einstein-Toolkit#formaline) |
+
+---
+
+## 参考資料
+
+- [公式 GW150914 ギャラリー](https://einsteintoolkit.org/gallery/bbh/index.html)
+- 本リポジトリの [`docs/Binary Black Hole.pdf`](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/blob/main/docs/Binary%20Black%20Hole.pdf) (gitignore対象)
+- セッションノート: リポジトリ内 `.claude-notes/` (gitignore対象、ローカル保管)
