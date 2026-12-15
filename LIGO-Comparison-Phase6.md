@@ -4,8 +4,10 @@
 比べたシミュレーションは、N=16 の通し run (0 → 1700 M を 1 回の起動で計算) と、公式の N=28 (Zenodo [10.5281/zenodo.155394](https://doi.org/10.5281/zenodo.155394)) の 2 つ。
 再現の手順は README の [Phase 6 節](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/blob/3598aa88270e44675359be7b16d5e012f920f98f/README.md#phase-6-comparison-with-ligo-observations) ([日本語版](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/blob/3598aa88270e44675359be7b16d5e012f920f98f/readme/README.ja.md#phase-6-ligo-観測データとの比較))、作業の記録は [Issue #27](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/issues/27)、[PR #31](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/pull/31)、[PR #35](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/pull/35) にある。
 
-> 数値と図は commit [`3598aa8`](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/tree/3598aa88270e44675359be7b16d5e012f920f98f/docs/figures/phase6) (PR #35 のマージ) の `docs/figures/phase6/` から取った。
-> 図は `a714be1ab067` で生成したもので、各図の下端にも書いてある。
+> 数値と図は commit [`996eef2`](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/tree/996eef2698657e56fc4cf2690828f2701aa09a6b/docs/figures/phase6) ([PR #38](https://github.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/pull/38)) の `docs/figures/phase6/` から取った。
+> 図は `3d20d8b3e898` で生成したもので、各図の下端にも書いてある。
+> 以前の図 (`a714be1ab067` で生成) から数値は変わっていない。
+> 変えたのは NR strain の図で、N=28 を破線にし、M_det を小数 2 桁で書いた。
 
 ---
 
@@ -61,7 +63,7 @@ q と M_f/M は成分の事後分布に相関があり、区間を単純に伝�
 - M_f と χ_f は、merger (共通ホライズンの初検出) の 50 M 後に、共通ホライズンから測った値。
 - q = 1.24 が LIGO の中央値の比 1.16 より大きいのは、公式の rpar がこの値を選んでいるため。
 
-![GW150914 のパラメータ。q、χ_eff、M_f/M、χ_f について、LIGO GWTC-1 の中央値 (χ_eff と χ_f は 90% 信用区間つき) と、N=28、N=16 の値を並べた図](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/3598aa88270e44675359be7b16d5e012f920f98f/docs/figures/phase6/parameters.png)
+![GW150914 のパラメータ。q、χ_eff、M_f/M、χ_f について、LIGO GWTC-1 の中央値 (χ_eff と χ_f は 90% 信用区間つき) と、N=28、N=16 の値を並べた図](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/996eef2698657e56fc4cf2690828f2701aa09a6b/docs/figures/phase6/parameters.png)
 
 ## 5. 結果: 波形
 
@@ -75,9 +77,9 @@ q と M_f/M は成分の事後分布に相関があり、区間を単純に伝�
 - 参考: PRL Fig. 1 の LIGO NR 波形を観測データにフィットせずに重ねると、R² は 0.76 (H1) / 0.69 (L1)。こちらのフィットもこれと同じ程度の当てはまりになっている。
 - 振幅倍率は、d_L = 440 Mpc で軌道面を真上から見た (face-off) ときの振幅に対する、フィットした振幅の比。傾き角とアンテナ応答の分だけ 1 より小さくなるが、(a, b) にまとめて吸収しているので内訳は出せない。
 
-![35–350 Hz の帯域通過 strain。H1 と L1 それぞれで、PRL Fig. 1 の観測データ、LIGO NR 波形、データにフィットした N=16 と N=28 の波形を重ねた図](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/3598aa88270e44675359be7b16d5e012f920f98f/docs/figures/phase6/prl_fig1_style.png)
+![35–350 Hz の帯域通過 strain。H1 と L1 それぞれで、PRL Fig. 1 の観測データ、LIGO NR 波形、データにフィットした N=16 と N=28 の波形を重ねた図](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/996eef2698657e56fc4cf2690828f2701aa09a6b/docs/figures/phase6/prl_fig1_style.png)
 
-![白色化した H1 と L1 の strain (20–500 Hz) に、時刻・振幅・位相をフィットした N=16 と N=28 の波形を重ねた図](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/3598aa88270e44675359be7b16d5e012f920f98f/docs/figures/phase6/whitened_strain.png)
+![白色化した H1 と L1 の strain (20–500 Hz) に、時刻・振幅・位相をフィットした N=16 と N=28 の波形を重ねた図](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/996eef2698657e56fc4cf2690828f2701aa09a6b/docs/figures/phase6/whitened_strain.png)
 
 ### H1 と L1 の到着時刻の差
 
@@ -95,7 +97,7 @@ q と M_f/M は成分の事後分布に相関があり、区間を単純に伝�
 - フィットした時刻ずれの差は 0.5 ms (PRL Fig. 1、H1)。
 - 観測データがこの 2 つの波形を区別できるかは調べていない。
 
-![N=16 と N=28 の NR strain h+ を、|h| のピークを時刻ゼロにそろえて並べた図 (モード (2, ±2)、r = 500 M、M_det = 72.2 M☉、d_L = 440 Mpc、face-off)](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/3598aa88270e44675359be7b16d5e012f920f98f/docs/figures/phase6/nr_strain.png)
+![N=16 (実線) と N=28 (破線) の NR strain h+ を、|h| のピークを時刻ゼロにそろえて並べた図 (モード (2, ±2)、r = 500 M、M_det = 72.16 M☉、d_L = 440 Mpc、face-off)](https://raw.githubusercontent.com/s-sasaki-earthsea-wizard/gw150914-einstein-toolkit/996eef2698657e56fc4cf2690828f2701aa09a6b/docs/figures/phase6/nr_strain.png)
 
 ピークにそろえると、インスパイラルの途中では N=16 の山が N=28 より少し早い時刻に来る。
 N=16 のほうが、ピークに達するまでに 24.6 M 長くかかったことに当たる。
