@@ -36,6 +36,15 @@ GW150914 物理パラメータなど、本リポジトリに固有の事情。
 
 ---
 
+## 結果のまとめ
+
+| ページ | 内容 |
+| --- | --- |
+| [N=16 vs N=28 比較手法 (6 節 結果)](Resolution-Comparison-N16-vs-N28#6-結果-stage-c-と-n16-通し-run) | 解像度を落とした N=16 が、公式 N=28 とどこまで合ったか (Stage C、通し run) |
+| [LIGO 観測データとの比較 (Phase 6)](LIGO-Comparison-Phase6) | パラメータと波形を LIGO の観測と比べた結果、H1 と L1 の到着時刻の差 |
+
+---
+
 ## クイックリファレンス
 
 | 知っておくと最初の罠を避けられる項目 | カテゴリ |
@@ -47,6 +56,7 @@ GW150914 物理パラメータなど、本リポジトリに固有の事情。
 | Cactus の Formaline thorn が空 git identity で死ぬ | [Einstein Toolkit](Glossary-Einstein-Toolkit#formaline) |
 | 解像度差 (N=16 vs N=28) の比較戦略 | [独立ページ: N=16 vs N=28 比較手法](Resolution-Comparison-N16-vs-N28) |
 | 比較検証 11 指標の物理的意味 (D, φ, m_irr, M_h, χ, ψ4...) | [独立ページ: Stage A 比較検証パラメータの物理的意味](Validation-Parameters-Physics) |
+| 振幅はフィットで合わせている (予言ではない) | [独立ページ: LIGO 観測データとの比較](LIGO-Comparison-Phase6#3-振幅は予言ではなくフィット) |
 
 ---
 
